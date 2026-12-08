@@ -3,7 +3,7 @@
     {{- $year := now.Year -}}
     <div>© {{ with .Site.Params.since }}{{ if lt (int .) $year }}{{ . }}–{{ end }}{{ end }}{{ $year }}{{ with .Site.Params.author }} {{ . }}{{ end }}</div>
     <div>
-      {{- with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a> · {{ end -}}
+      <a href="{{ "subscribe/" | relURL }}">订阅</a> ·
       <a href="{{ "sitemap.xml" | relURL }}">Sitemap</a>
     </div>
   </div>

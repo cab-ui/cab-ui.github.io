@@ -103,6 +103,11 @@ summaryLength = 80
   weight = 40
 
 [[menus.main]]
+  name = "订阅"
+  pageRef = "/subscribe"
+  weight = 45
+
+[[menus.main]]
   name = "关于"
   pageRef = "/about"
   weight = 50

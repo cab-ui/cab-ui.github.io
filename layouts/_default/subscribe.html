@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- $feed := site.Home.OutputFormats.Get "rss" -}}
+<header class="list-header">
+  <h1 class="post-title">{{ .Title }}</h1>
+</header>
+
+<div class="prose">{{ .Content }}</div>
+
+<div class="sub-box">
+  <code class="sub-url" id="feed-url">{{ $feed.Permalink }}</code>
+  <button id="copy-feed" type="button" class="sub-btn">复制订阅地址</button>
+  <p class="search-hint" style="margin:0.7rem 0 0">
+    一键订阅：
+    <a href="https://feedly.com/i/subscription/feed/{{ $feed.Permalink }}" target="_blank" rel="noopener">Feedly</a> ·
+    <a href="https://www.inoreader.com/" target="_blank" rel="noopener">Inoreader</a> ·
+    <a href="https://netnewswire.com/" target="_blank" rel="noopener">NetNewsWire</a>
+  </p>
+</div>
+
+<p class="search-hint">如果你只想看原始文件：<a href="{{ $feed.RelPermalink }}">rss.xml</a></p>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-feed');
+    var el = document.getElementById('feed-url');
+    if (!btn || !el) return;
+    btn.addEventListener('click', function () {
+      var text = el.textContent.trim();
+      var done = function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = '复制订阅地址'; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt('手动复制：', text); });
+      } else {
+        window.prompt('手动复制：', text);
+      }
+    });
+  })();
+</script>
+{{ end }}

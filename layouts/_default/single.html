@@ -41,7 +41,7 @@
     {{- end }}
 
     <p class="feedback">
-      {{- with site.Home.OutputFormats.Get "rss" }}可以通过 <a href="{{ .RelPermalink }}">RSS</a> 订阅本博客。{{ else }}感谢阅读。{{ end -}}
+      {{- if site.Home.OutputFormats.Get "rss" }}想第一时间看到新文章？<a href="{{ "subscribe/" | relURL }}">用 RSS 订阅</a>。{{ else }}感谢阅读。{{ end -}}
     </p>
 
     {{ partial "giscus.html" . }}

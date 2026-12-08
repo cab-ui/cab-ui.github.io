@@ -462,6 +462,42 @@ main.wrap {
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--fg); }
 
+/* ---------- 订阅框 ---------- */
+.sub-box {
+  margin: 2rem 0 1.5rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-soft);
+}
+.sub-url {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: auto;
+  white-space: nowrap;
+  margin-bottom: 0.65rem;
+}
+.sub-btn {
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.sub-btn:hover { opacity: 0.88; }
+
 /* ---------- 分页 ---------- */
 .pagination {
   display: flex;
