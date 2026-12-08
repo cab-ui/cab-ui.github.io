@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="not-found">
+  <div class="code">404</div>
+  <p>这个地址没有内容，可能是链接写错了，或者文章被移动过。</p>
+  <p>
+    <a href="{{ "/" | relLangURL }}">回到首页</a> ·
+    <a href="{{ "archive/" | relURL }}">看全部文章</a> ·
+    <a href="{{ "search/" | relURL }}">搜索一下</a>
+  </p>
+</div>
+{{ end }}

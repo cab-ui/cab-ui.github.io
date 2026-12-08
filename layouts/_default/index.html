@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- with .Site.Params.intro }}
+<div class="home-intro"><p>{{ . }}</p></div>
+{{- end }}
+
+<p class="section-label">最新文章</p>
+
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $pag := .Paginate $posts }}
+{{ partial "post-list.html" $pag.Pages }}
+{{ partial "pagination.html" $pag }}
+
+<p class="search-hint" style="margin-top:2rem">
+  全部 {{ len $posts }} 篇见 <a href="{{ "archive/" | relURL }}">归档</a>，也可以按 <a href="{{ "tags/" | relURL }}">标签</a> 浏览。
+</p>
+{{ end }}

@@ -1,0 +1,11 @@
+{{- with .Params.tags -}}
+<span class="sep">·</span>
+<span class="tag-list">
+  {{- range . -}}
+    {{- $name := . -}}
+    {{- $url := printf "/tags/%s/" (urlize $name) -}}
+    {{- with site.GetPage (printf "/tags/%s" $name) }}{{ $url = .RelPermalink }}{{ end -}}
+    <a class="tag" href="{{ $url }}">{{ $name }}</a>
+  {{- end -}}
+</span>
+{{- end -}}

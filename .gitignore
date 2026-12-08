@@ -1,0 +1,15 @@
+# 构建产物
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 本地下载的 Hugo 二进制（不要提交，CI 会自己装）
+.tools/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+.preview/

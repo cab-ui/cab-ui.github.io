@@ -1,0 +1,19 @@
+{{ define "main" }}
+<header class="list-header">
+  <h1 class="post-title">{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</header>
+
+<div id="search-root" data-index="{{ "search.json" | relURL }}">
+  <div class="search-box">
+    <input id="search-input" type="search" placeholder="搜索标题、正文、标签…（按 / 聚焦）"
+           autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+  </div>
+  <p class="search-status" id="search-status">输入关键词开始，空格分隔多个词。</p>
+  <ul class="search-results" id="search-results"></ul>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/search.js" | relURL }}" defer></script>
+{{ end }}

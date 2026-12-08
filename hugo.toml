@@ -1,0 +1,108 @@
+# ============================================================
+#  站点配置
+#  改完这里就能变成你自己的博客
+# ============================================================
+
+# 部署到 GitHub Pages 后改成 https://<用户名>.github.io/<仓库名>/ 或自定义域名
+baseURL = "https://cab-ui.github.io/cab-ui.github.com-new/"
+title = "纸上谈"
+locale = "zh-cn"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+timeZone = "Asia/Shanghai"
+
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 80
+
+# ---------- 分页 ----------
+[pagination]
+  pagerSize = 20
+
+# ---------- 分类 ----------
+[taxonomies]
+  tag = "tags"
+
+# ---------- 永久链接（十年不变）----------
+# 用 :contentbasename 而不是 :slug，地址永远取自文件名（保证是 ASCII）
+[permalinks]
+  posts = "/posts/:year/:month/:contentbasename/"
+
+# ---------- Markdown ----------
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true            # 允许正文里直接写 HTML
+  [markup.goldmark.extensions]
+    typographer = false
+  [markup.highlight]
+    noClasses = false        # 输出 class，交给明暗两套 CSS
+    guessSyntax = true
+    lineNos = false
+    tabWidth = 2
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+# ---------- 输出格式（RSS 换成 /rss.xml，并生成站内搜索索引）----------
+[outputs]
+  home = ["HTML", "RSS", "SearchIndex"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[outputFormats.SearchIndex]
+  mediaType = "application/json"
+  baseName = "search"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.RSS]
+  mediaType = "application/rss+xml"
+  baseName = "rss"
+  rel = "alternate"
+
+# ---------- 站点参数 ----------
+[params]
+  author = "你的名字"
+  description = "记录编程、工具与思考的个人笔记。"
+  tagline = "一个人的知识仓库"
+  since = 2024
+  # 首页顶部的一两句话，直接改这里
+  intro = "这里是我存放长笔记的地方：读过的书、写过的代码、想明白的事。文章按年归档，永久链接不会变。"
+
+  # 评论：默认关闭。按 README 里的三步开通 Giscus 后，把 enabled 改成 true
+  [params.giscus]
+    enabled = false
+    repo = ""
+    repoId = ""
+    category = "Announcements"
+    categoryId = ""
+    mapping = "pathname"
+    lang = "zh-CN"
+
+# ---------- 导航 ----------
+[[menus.main]]
+  name = "文章"
+  pageRef = "/posts"
+  weight = 10
+
+[[menus.main]]
+  name = "归档"
+  pageRef = "/archive"
+  weight = 20
+
+[[menus.main]]
+  name = "标签"
+  pageRef = "/tags"
+  weight = 30
+
+[[menus.main]]
+  name = "搜索"
+  pageRef = "/search"
+  weight = 40
+
+[[menus.main]]
+  name = "关于"
+  pageRef = "/about"
+  weight = 50

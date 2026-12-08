@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $toc := .TableOfContents -}}
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">发表于 {{ .Date.Format "2006-01-02" }}</time>
+      {{- with .Params.updated }}
+      <span class="sep">·</span><span>更新于 {{ (time .).Format "2006-01-02" }}</span>
+      {{- end }}
+      <span class="sep">·</span><span>{{ .ReadingTime }} 分钟</span>
+      {{ partial "tag-list.html" $ }}
+    </div>
+  </header>
+
+  {{- if and $toc (ne .Params.toc false) }}
+  <aside class="toc">
+    <div class="toc-title">目录</div>
+    {{ $toc }}
+  </aside>
+  {{- end }}
+
+  <div class="prose">{{ .Content }}</div>
+
+  <footer class="post-footer">
+    {{- if or .NextInSection .PrevInSection }}
+    <nav class="post-nav">
+      <div>
+        {{- with .PrevInSection }}<span class="label">上一篇</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      </div>
+      <div class="next">
+        {{- with .NextInSection }}<span class="label">下一篇</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      </div>
+    </nav>
+    {{- end }}
+
+    <p class="feedback">
+      {{- with site.Home.OutputFormats.Get "rss" }}可以通过 <a href="{{ .RelPermalink }}">RSS</a> 订阅本博客。{{ else }}感谢阅读。{{ end -}}
+    </p>
+
+    {{ partial "giscus.html" . }}
+  </footer>
+</article>
+{{ end }}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale | default "zh-cn" }}">
+{{- partial "head.html" . }}
+<body>
+  {{- partial "header.html" . }}
+  <main class="wrap">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- partial "footer.html" . }}
+  {{- block "scripts" . }}{{ end }}
+</body>
+</html>

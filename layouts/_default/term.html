@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="list-header">
+  <h1 class="post-title">标签：{{ .Title }}</h1>
+  <p class="post-meta">{{ len .Pages }} 篇文章</p>
+</header>
+
+{{ partial "post-list.html" .Pages }}
+
+<p class="search-hint" style="margin-top:2rem"><a href="{{ "tags/" | relURL }}">← 全部标签</a></p>
+{{ end }}
