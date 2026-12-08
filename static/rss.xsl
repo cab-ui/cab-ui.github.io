@@ -65,6 +65,7 @@
         </div>
 
         <script>
+          //<![CDATA[
           (function () {
             var btn = document.getElementById('copy');
             var el = document.getElementById('feed-url');
@@ -82,6 +83,7 @@
               }
             });
           })();
+          //]]>
         </script>
       </body>
     </html>
