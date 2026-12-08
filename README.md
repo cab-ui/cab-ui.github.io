@@ -88,8 +88,9 @@ math: false
    git push -u origin main
    ```
 
-2. 不需要手动开 Pages：workflow 里的 `actions/configure-pages` 带了 `enablement: true`，首次运行会自动为仓库开启 Pages。
-   如果因为权限/组织策略没自动开，再去 **Settings → Pages → Source 选 `GitHub Actions`** 手动开一次，然后重跑 workflow。
+2. **首次部署前必须先手动开一次 Pages**（Actions 的令牌无权创建 Pages 站点，必须由你点一次）：
+   仓库 **Settings → Pages → Build and deployment → Source 选 `GitHub Actions`**。
+   开完之后，这个仓库的每次 push 都会自动构建部署，不用再管。
 3. 推送后 Actions 会自动构建并发布，地址形如 `https://<用户名>.github.io/<仓库名>/`。
 
 `baseURL` 不用手动改：workflow 里用 `actions/configure-pages` 取到的真实地址覆盖了它。
