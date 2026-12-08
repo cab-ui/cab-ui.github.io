@@ -4,8 +4,6 @@
   <h1 class="post-title">{{ .Title }}</h1>
 </header>
 
-<div class="prose">{{ .Content }}</div>
-
 <div class="sub-box">
   <code class="sub-url" id="feed-url">{{ $feed.Permalink }}</code>
   <button id="copy-feed" type="button" class="sub-btn">复制订阅地址</button>
@@ -17,7 +15,9 @@
   </p>
 </div>
 
-<p class="search-hint">如果你只想看原始文件：<a href="{{ $feed.RelPermalink }}">rss.xml</a></p>
+<div class="prose">{{ .Content }}</div>
+
+<p class="search-hint">只想看原始文件：<a href="{{ $feed.RelPermalink }}">rss.xml</a>（给阅读器用的，浏览器里是一堆标签）</p>
 
 <script>
   (function () {

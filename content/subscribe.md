@@ -8,7 +8,7 @@ layout: "subscribe"
 
 ## 怎么用
 
-1. 复制下面的订阅地址
+1. 复制上面的订阅地址
 2. 打开任意一个 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Reeder…）
 3. 粘贴地址、确认订阅
 
