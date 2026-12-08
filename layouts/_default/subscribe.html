@@ -7,7 +7,9 @@
 <div class="sub-box">
   <code class="sub-url" id="feed-url">{{ $feed.Permalink }}</code>
   <button id="copy-feed" type="button" class="sub-btn">复制订阅地址</button>
-  <p class="search-hint" style="margin:0.7rem 0 0">
+  <p class="copy-status" id="copy-status" aria-live="polite"></p>
+  <p class="search-hint copy-hint">按钮没反应？长按上面的地址手动复制。</p>
+  <p class="search-hint" style="margin:0.4rem 0 0">
     一键订阅：
     <a href="https://feedly.com/i/subscription/feed/{{ $feed.Permalink }}" target="_blank" rel="noopener">Feedly</a> ·
     <a href="https://www.inoreader.com/" target="_blank" rel="noopener">Inoreader</a> ·
@@ -23,17 +25,66 @@
   (function () {
     var btn = document.getElementById('copy-feed');
     var el = document.getElementById('feed-url');
+    var st = document.getElementById('copy-status');
     if (!btn || !el) return;
-    btn.addEventListener('click', function () {
+
+    function setStatus(msg) { if (st) st.textContent = msg; }
+
+    function selectAll() {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function tried(ok) {
+      btn.textContent = ok ? '已复制' : '已选中';
+      setStatus(ok ? '已复制到剪贴板，去阅读器里粘贴吧。' : '已选中地址，长按或按 Ctrl+C 复制。');
+      setTimeout(function () { btn.textContent = '复制订阅地址'; }, 2200);
+    }
+
+    // iOS / 微信 / QQ 内置浏览器最认这一套：临时 textarea + 选中 + execCommand
+    function copyViaTextarea(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.padding = '0';
+      ta.style.border = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
       var text = el.textContent.trim();
-      var done = function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = '复制订阅地址'; }, 1600);
-      };
+
+      // 1) 临时 textarea（移动端兼容性最好），同步拿到结果
+      if (copyViaTextarea(text)) { tried(true); return; }
+
+      // 2) 异步 API 可能既不 resolve 也不 reject，所以先给用户可见反馈
+      selectAll();
+      tried(false);
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { window.prompt('手动复制：', text); });
-      } else {
-        window.prompt('手动复制：', text);
+        navigator.clipboard.writeText(text).then(function () { tried(true); }, function () { /* 保持"已选中"状态 */ });
       }
     });
   })();

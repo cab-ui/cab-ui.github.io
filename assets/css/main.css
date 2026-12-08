@@ -497,6 +497,15 @@ main.wrap {
   cursor: pointer;
 }
 .sub-btn:hover { opacity: 0.88; }
+.sub-btn:active { transform: translateY(1px); }
+
+.copy-status {
+  margin: 0.55rem 0 0;
+  font-size: 0.85rem;
+  color: var(--accent);
+  min-height: 1.2em;
+}
+.copy-hint { margin: 0.15rem 0 0; }
 
 /* ---------- 分页 ---------- */
 .pagination {
