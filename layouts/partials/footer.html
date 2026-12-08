@@ -1,6 +1,7 @@
 <footer class="site-footer">
   <div class="wrap">
-    <div>© {{ with .Site.Params.since }}{{ . }}–{{ end }}{{ now.Year }} {{ .Site.Params.author }}</div>
+    {{- $year := now.Year -}}
+    <div>© {{ with .Site.Params.since }}{{ if lt (int .) $year }}{{ . }}–{{ end }}{{ end }}{{ $year }}{{ with .Site.Params.author }} {{ . }}{{ end }}</div>
     <div>
       {{- with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a> · {{ end -}}
       <a href="{{ "sitemap.xml" | relURL }}">Sitemap</a>

@@ -5,7 +5,7 @@
 
 # 部署到 GitHub Pages 后改成 https://<用户名>.github.io/<仓库名>/ 或自定义域名
 baseURL = "https://cab-ui.github.io/"
-title = "纸上谈"
+title = "流青"
 locale = "zh-cn"
 defaultContentLanguage = "zh-cn"
 hasCJKLanguage = true
@@ -64,12 +64,12 @@ summaryLength = 80
 
 # ---------- 站点参数 ----------
 [params]
-  author = "你的名字"
-  description = "记录编程、工具与思考的个人笔记。"
+  author = "流青"
+  description = "一个大二学生的编程学习笔记：记录学习过程与心得体会。"
   tagline = "一个人的知识仓库"
-  since = 2024
+  since = 2026
   # 首页顶部的一两句话，直接改这里
-  intro = "这里是我存放长笔记的地方：读过的书、写过的代码、想明白的事。文章按年归档，永久链接不会变。"
+  intro = "刚接触 vibe coding 的大二学生，在这里记录学习过程和心得体会。文章按年归档，永久链接不会变。"
 
   # 评论：默认关闭。按 README 里的三步开通 Giscus 后，把 enabled 改成 true
   [params.giscus]
